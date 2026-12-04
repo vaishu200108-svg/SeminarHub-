@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SeminarHub | Discover. Learn. Connect.</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">S</span> Seminar<span>Hub</span></a>
+    <nav>
+      <a href="#seminars">Explore</a>
+      <a href="#register">Register</a>
+      <a href="#registrations">Registrations</a>
+    </nav>
+    <a class="nav-cta" href="#seminars">Find an event <span>↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="live-dot"></span> CAMPUS EVENTS, ALL IN ONE PLACE</p>
+        <h1>Ideas worth<br><em>showing up for.</em></h1>
+        <p class="hero-text">Discover inspiring seminars, hands-on workshops and conversations that move your learning forward.</p>
+        <div class="hero-actions">
+          <a class="button button-light" href="#seminars">Explore seminars <span>↓</span></a>
+          <span class="hero-note">Learn something. Meet someone. Grow.</span>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="Abstract event illustration">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="art-card card-back"><span>LEARN</span><b>01</b></div>
+        <div class="art-card card-front"><small>YOUR NEXT BIG IDEA</small><strong>STARTS<br>HERE.</strong><span class="art-arrow">↗</span></div>
+        <div class="art-sticker">Curiosity<br>looks good<br>on you ✳</div>
+      </div>
+      <div class="hero-bottom"><span>01 / DISCOVER</span><span>SCROLL TO EXPLORE ↓</span></div>
+    </section>
+
+    <section class="stats">
+      <div><strong>20+</strong><span>Learning opportunities</span></div>
+      <div><strong>3</strong><span>Event categories</span></div>
+      <div><strong>1</strong><span>Place to get started</span></div>
+    </section>
+
+    <section class="section" id="seminars">
+      <div class="section-heading">
+        <div><p class="eyebrow">THE CAMPUS CALENDAR</p><h2>Find your next <em>inspiration.</em></h2></div>
+        <p class="section-intro">Pick a session that sparks your interest. Your next learning moment is just a registration away.</p>
+      </div>
+      <div class="toolbar">
+        <label class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Search seminars..." aria-label="Search seminars"></label>
+        <div class="filters" aria-label="Filter seminars">
+          <button class="filter active" data-category="All">All events</button>
+          <button class="filter" data-category="Technical">Technical</button>
+          <button class="filter" data-category="Workshop">Workshops</button>
+          <button class="filter" data-category="Non-Technical">Non-technical</button>
+        </div>
+      </div>
+      <div id="seminarGrid" class="seminar-grid"></div>
+      <p id="emptyState" class="empty-state hidden">No seminars match your search. Try another keyword or category.</p>
+    </section>
+
+    <section class="register-section" id="register">
+      <div class="register-info">
+        <p class="eyebrow">SAVE YOUR SEAT</p>
+        <h2>Make room for<br><em>what's next.</em></h2>
+        <p>Complete the form and we'll add your registration to the list below. Make sure you choose an upcoming seminar.</p>
+        <div class="info-line"><span>✳</span><div><b>One simple form</b><small>Your details stay in this demo browser.</small></div></div>
+        <div class="info-line"><span>↗</span><div><b>Instant confirmation</b><small>See your registration appear immediately.</small></div></div>
+      </div>
+      <form id="registrationForm" class="registration-form">
+        <div class="form-title"><span>SEMINAR REGISTRATION</span><span class="form-step">01 — 01</span></div>
+        <label for="studentName">Full name</label>
+        <input id="studentName" name="studentName" type="text" placeholder="e.g. Aanya Kumar" required minlength="2">
+        <label for="studentEmail">College email</label>
+        <input id="studentEmail" name="studentEmail" type="email" placeholder="you@example.com" required>
+        <div class="form-row">
+          <div><label for="department">Department</label>
+            <select id="department" name="department" required>
+              <option value="">Select department</option><option>CSE</option><option>CCE</option><option>IT</option><option>ECE</option><option>EEE</option><option>Mechanical</option><option>Other</option>
+            </select>
+          </div>
+          <div><label for="year">Year of study</label>
+            <select id="year" name="year" required>
+              <option value="">Select year</option><option>First year</option><option>Second year</option><option>Third year</option><option>Fourth year</option>
+            </select>
+          </div>
+        </div>
+        <label for="seminarSelect">Choose a seminar</label>
+        <select id="seminarSelect" name="seminar" required><option value="">Choose an upcoming seminar</option></select>
+        <p id="formMessage" class="form-message" role="status" aria-live="polite"></p>
+        <button class="button button-dark submit-button" type="submit">Confirm registration <span>↗</span></button>
+        <small class="form-footnote">Demo project · Registration is stored locally in this browser.</small>
+      </form>
+    </section>
+
+    <section class="section registrations-section" id="registrations">
+      <div class="section-heading">
+        <div><p class="eyebrow">COMMUNITY BOARD</p><h2>Who's <em>joining?</em></h2></div>
+        <span id="registrationCount" class="count-pill">0 registrations</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>STUDENT</th><th>DEPARTMENT</th><th>SEMINAR</th><th>DATE</th></tr></thead>
+          <tbody id="registrationList"><tr class="empty-row"><td colspan="4">No registrations yet. Be the first to join!</td></tr></tbody>
+        </table>
+      </div>
+      <button id="clearRegistrations" class="text-button" type="button">Clear demo registrations</button>
+    </section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">S</span> Seminar<span>Hub</span></a><p>Make learning an event. © 2026 SeminarHub</p><a href="#top">BACK TO TOP ↑</a></footer>
+  <script src="script.js"></script>
+</body>
+                            </html>
